@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilibili H5 弹幕机</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="title">
+        <div class="dot"></div>
+        <div>
+          <div class="name">Bilibili Live Danmaku</div>
+          <div class="desc">纯前端 H5 弹幕 / SC 机</div>
+        </div>
+      </div>
+      <div class="status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">未连接</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="field">
+        <label>房间号</label>
+        <input id="roomId" type="number" placeholder="如 22603245" />
+      </div>
+      <div class="field">
+        <label>主播 UID（可选，用于识别主播发言）</label>
+        <input id="ownerUid" type="number" placeholder="不填则无法区分主播身份" />
+      </div>
+      <div class="field grow">
+        <label>Cookie（可选，连接失败时可填）</label>
+        <input id="cookie" type="text" placeholder="bili_jct=...;SESSDATA=...;DedeUserID=..." />
+      </div>
+      <div class="field short">
+        <label>uid（可选）</label>
+        <input id="uid" type="number" placeholder="数字" />
+      </div>
+      <div class="field short">
+        <label>buvid（可选）</label>
+        <input id="buvid" type="text" placeholder="BUVID..." />
+      </div>
+      <div class="actions">
+        <button id="connectBtn" class="primary">连接</button>
+        <button id="disconnectBtn" class="ghost" disabled>断开</button>
+      </div>
+    </section>
+
+    <section class="panel controls">
+      <label><input type="checkbox" id="useBackend" checked /> 使用本地后端 (ws://localhost:8001/ws)</label>
+      <label><input type="checkbox" id="toggleScroll" checked /> 自动滚动</label>
+      <label><input type="checkbox" id="onlySc" /> 只看 SC</label>
+      <label><input type="checkbox" id="onlyPrivileged" /> 只看舰长/提督/总督/房管/主播</label>
+      <button id="clearBtn" class="ghost small">清屏</button>
+    </section>
+
+    <section class="sc-section">
+      <div class="sc-header">
+        <div>Super Chat</div>
+        <div class="sub">高亮展示，附带剩余时间</div>
+      </div>
+      <div id="scBoard" class="sc-board"></div>
+    </section>
+
+    <section class="panel messages">
+      <div class="messages-header">
+        <div>弹幕流</div>
+        <div class="sub">可复制 · 自动追加</div>
+      </div>
+      <div id="messageList" class="message-list"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
